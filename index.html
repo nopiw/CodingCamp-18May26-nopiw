@@ -41,14 +41,22 @@
 
     <!-- ── TO-DO LIST ── -->
     <section class="card todo-card">
-      <h2>To-Do List</h2>
-      <div class="todo-input-row">
-        <input type="text" id="todo-input" placeholder="Add a new task…" maxlength="120" />
-        <button id="btn-add-todo" class="btn btn-primary">Add</button>
-      </div>
-      <ul id="todo-list"></ul>
-      <p class="empty-hint" id="todo-empty">No tasks yet. Add one above!</p>
-    </section>
+  <h2>To-Do List</h2>
+
+  <div class="todo-input-row">
+    <input type="text" id="todo-input" placeholder="Add a new task…" maxlength="120" />
+    <button id="btn-add-todo" class="btn btn-primary">Add</button>
+  </div>
+
+  <select id="todo-sort" class="todo-sort">
+    <option value="default">Default</option>
+    <option value="az">A–Z</option>
+    <option value="done-last">Done last</option>
+  </select>
+
+  <ul id="todo-list"></ul>
+  <p class="empty-hint" id="todo-empty">No tasks yet. Add one above!</p>
+</section>
 
     <!-- ── QUICK LINKS ── -->
     <section class="card links-card">

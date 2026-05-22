@@ -396,41 +396,41 @@ btnThemeToggle.addEventListener('click', toggleTheme);
 
 initTheme();
 
+/* ── 6. CUSTOM NAME ─────────────────────────────────────── */
+const btnEditName   = document.getElementById('btn-edit-name');
+const nameEditRow   = document.getElementById('name-edit-row');
+const nameInput     = document.getElementById('name-input');
+const btnSaveName   = document.getElementById('btn-save-name');
+const btnCancelName = document.getElementById('btn-cancel-name');
 
-/* ── 6. CUSTOM NAME ──────────────────────────────────────── */
-
-const btnEditName    = document.getElementById('btn-edit-name');
-const nameEditRow    = document.getElementById('name-edit-row');
-const nameInput      = document.getElementById('name-input');
-const btnSaveName    = document.getElementById('btn-save-name');
-const btnCancelName  = document.getElementById('btn-cancel-name');
-
-function openNameEdit() {
-  nameInput.value = localStorage.getItem(NAME_KEY) || '';
+function openNameEditor() {
   nameEditRow.classList.remove('hidden');
+  nameInput.value = localStorage.getItem(NAME_KEY) || '';
   nameInput.focus();
-  nameInput.select();
 }
 
-function closeNameEdit() {
+function closeNameEditor() {
   nameEditRow.classList.add('hidden');
 }
 
 function saveName() {
   const name = nameInput.value.trim();
+
   if (name) {
     localStorage.setItem(NAME_KEY, name);
   } else {
     localStorage.removeItem(NAME_KEY);
   }
+
   updateClock();
-  closeNameEdit();
+  closeNameEditor();
 }
 
-btnEditName.addEventListener('click', openNameEdit);
+btnEditName.addEventListener('click', openNameEditor);
 btnSaveName.addEventListener('click', saveName);
-btnCancelName.addEventListener('click', closeNameEdit);
+btnCancelName.addEventListener('click', closeNameEditor);
+
 nameInput.addEventListener('keydown', e => {
   if (e.key === 'Enter') saveName();
-  if (e.key === 'Escape') closeNameEdit();
+  if (e.key === 'Escape') closeNameEditor();
 });
